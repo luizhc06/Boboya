@@ -1,22 +1,26 @@
 ---
 import { img } from '../lib/imagens.js';
 import { formatarPreco } from '../lib/preco.js';
+import NomeProduto from './NomeProduto.astro';
 
-const { produto, prioridade = false } = Astro.props;
+// nivel: o titulo do cartao segue o da pagina (h2 sob o h1 da categoria, h3
+// sob os h2 das secoes da home).
+const { produto, prioridade = false, nivel = 3 } = Astro.props;
+const Titulo = `h${nivel}`;
 const foto = img(produto.imagens[0], { mini: true });
 ---
 <a class="cartao revela" href={`/produto/${produto.slug}/`}>
   <div class="cartao-foto">
     <img
       src={foto.src} width={foto.width} height={foto.height}
-      alt={`${produto.nome}, ${produto.tipo}`}
+      alt=""
       loading={prioridade ? 'eager' : 'lazy'} decoding="async"
     />
   </div>
   <div class="cartao-info">
     {produto.selo && <span class={`selo selo-${produto.selo}`}>{produto.selo}</span>}
     <p class="cartao-etiqueta">{produto.tipo}</p>
-    <h3 class="cartao-nome">{produto.nome}</h3>
+    <Titulo class="cartao-nome"><NomeProduto nome={produto.nome} /></Titulo>
     {produto.edicao && <p class="cartao-edicao">EDIÇÃO DE {produto.edicao}</p>}
     <p class="cartao-preco">{formatarPreco(produto.preco)}</p>
   </div>

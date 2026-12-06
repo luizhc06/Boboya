@@ -1,0 +1,8 @@
+---
+// Nome de produto com o trecho em japones marcado (lang="ja"), pro leitor de
+// tela trocar de voz. So no HTML: titulo da aba, carrinho e mensagem do WhatsApp
+// usam o nome como texto puro.
+const { nome } = Astro.props;
+const partes = nome.split(/([　-ヿ一-鿿]+)/);
+---
+{partes.map((p, i) => (i % 2 ? <span lang="ja">{p}</span> : p))}

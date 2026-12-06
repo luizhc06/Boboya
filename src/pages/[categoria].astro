@@ -19,7 +19,7 @@ const itens = porCategoria(categoria);
     </div>
     <p class="legenda">{info.legenda}</p>
     <div class="grade">
-      {itens.map((p, i) => <CartaoProduto produto={p} prioridade={i < 4} />)}
+      {itens.map((p, i) => <CartaoProduto produto={p} prioridade={i < 4} nivel={2} />)}
     </div>
   </div>
 </Base>

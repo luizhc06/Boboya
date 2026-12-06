@@ -1,8 +1,20 @@
 ---
 const frases = ['★ BOBOYA GARAGE', '現実核爆弾', '★ ADESIVOS DE CARRO', '☆☆☆☆☆☆☆☆', '★ CAMISETAS', '× × × × ×', '★ DECORATIVOS', '現実核爆弾'];
 ---
-<div class="faixa" aria-hidden="true">
-  <div class="faixa-trilho">
+<div class="faixa">
+  <div class="faixa-trilho" aria-hidden="true">
     {[0, 1].map(() => frases.map((f) => <span>{f}</span>))}
   </div>
+  {/* A faixa roda sem fim: quem quiser para ela aqui (WCAG 2.2.2). So aparece
+      quando ha movimento; com movimento reduzido a faixa ja nasce parada. */}
+  <button class="pilula faixa-pausa" type="button" aria-pressed="false" data-pausar-faixa>Pausar</button>
 </div>
+
+<script>
+  for (const botao of document.querySelectorAll('[data-pausar-faixa]')) {
+    botao.addEventListener('click', () => {
+      const pausada = botao.closest('.faixa').classList.toggle('pausada');
+      botao.setAttribute('aria-pressed', String(pausada));
+    });
+  }
+</script>
